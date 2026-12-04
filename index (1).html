@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mrigesh Lakhanpal</title>
+<meta name="description" content="Mrigesh Lakhanpal: independent researcher studying loss-landscape geometry, weight-space symmetries and linear mode connectivity in neural networks.">
+<meta name="author" content="Mrigesh Lakhanpal">
+<meta property="og:title" content="Mrigesh Lakhanpal">
+<meta property="og:description" content="Independent researcher: loss-landscape geometry, weight-space symmetries, model merging.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://mrigeshlakhanpal.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://mrigeshlakhanpal.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312263f'/%3E%3Cpath d='M8 48 C 22 48, 24 14, 32 14 S 42 48, 56 48' fill='none' stroke='%23e58a73' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 52 H56' stroke='%237cc9a3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mrigesh Lakhanpal",
+  "url": "https://mrigeshlakhanpal.github.io/",
+  "email": "mailto:mrigeshlakhanpal4@gmail.com",
+  "jobTitle": "Independent Researcher",
+  "address": {"@type": "PostalAddress", "addressLocality": "Chandigarh", "addressCountry": "IN"},
+  "knowsAbout": ["Linear mode connectivity", "Loss landscapes", "Weight-space symmetries", "Model merging", "Reproducibility"],
+  "sameAs": ["https://github.com/MrigeshLakhanpal", "https://orcid.org/0009-0007-9539-9091"]
+}
+</script>
+<style>
+  :root {
+    --bg: #fbfbf9; --fg: #1d1d1f; --muted: #5f6368; --faint: #8a8f94; --rule: #e4e4df; --card: #ffffff;
+    --term: #0f1419; --term-fg: #d6dde4; --term-dim: #6b7785; --prompt: #7cc9a3;
+    --accent: #1f4e8c; --accent-soft: #e8eef7; --warn: #b4442e; --ok: #2e7d5b; --hash: #8a5a00;
+    --u1: #3b6fb6; --u2: #c28a1e; --u3: #2e8b7a;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121315; --fg: #e8e8e6; --muted: #9aa0a6; --faint: #6f757b; --rule: #2a2c30; --card: #18191c;
+      --term: #0b0e12; --accent: #8fb4ea; --accent-soft: #1b2533; --warn: #e58a73; --ok: #7cc9a3; --hash: #e0b25a;
+      --u1: #7fa8e6; --u2: #e0b25a; --u3: #6fcfb9;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.65 var(--sans); }
+  main { max-width: 800px; margin: 0 auto; padding: 48px 22px 40px; }
+  a { color: var(--accent); text-decoration: none; background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .2s ease; }
+  a:hover, a:focus-visible { background-size: 100% 1px; }
+  h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; font-size: 1.12rem; margin: 0 0 6px; line-height: 1.35; }
+  p { margin: 0 0 14px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  h2 { font: 500 0.86rem var(--mono); color: var(--muted); margin: 48px 0 10px; letter-spacing: 0.02em; display: flex; align-items: center; gap: 12px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  h2 .slash { color: var(--faint); }
+
+  /* ---------- Terminal header ---------- */
+  .hero { display: flex; gap: 22px; align-items: stretch; }
+  .photo, .initials { width: 120px; height: 120px; border-radius: 12px; flex: none; border: 1px solid var(--rule); }
+  .photo { object-fit: cover; background: var(--accent-soft); }
+  .initials { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 600 2rem var(--serif); }
+  .term { flex: 1; min-width: 0; background: var(--term); color: var(--term-fg); border-radius: 12px; font: 0.9rem/1.7 var(--mono);
+          box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.08); overflow: hidden; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4049; display: inline-block; }
+  .term-bar span { margin-left: 8px; color: var(--term-dim); font-size: 0.76rem; }
+  .term-body { padding: 12px 16px 14px; min-height: 9.4em; cursor: pointer; }
+  .term-body .ln { white-space: pre-wrap; word-break: break-word; }
+  .term-body .p { color: var(--prompt); }
+  .term-body .name { color: #fff; font-weight: 600; font-size: 1.15em; }
+  .term-body .dim { color: var(--term-dim); }
+  .term-body a { color: #9cc3ff; }
+  .caret { display: inline-block; width: 0.55em; height: 1.05em; background: var(--term-fg); vertical-align: -0.15em; margin-left: 1px; animation: blink 1.05s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .signature { display: block; width: 100%; height: 34px; margin: 26px 0 6px; }
+
+  /* ---------- Concept diagram ---------- */
+  .diagram { margin: 26px 0 8px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 20px 16px; }
+  .d-title { font: 600 0.98rem var(--sans); margin: 0 0 2px; }
+  .d-sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 16px; }
+  .stage { font: 600 0.7rem var(--mono); letter-spacing: .06em; color: var(--faint); text-transform: uppercase; margin: 0 0 8px; }
+  .row { display: grid; gap: 14px; }
+  .inputs { grid-template-columns: 1fr 1fr; }
+  .lanes { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+  .box { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px 12px; background: var(--bg); }
+  .box h4 { margin: 0 0 2px; font: 600 0.86rem var(--mono); }
+  .box .note { font-size: 0.8rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  .net { display: block; width: 100%; max-width: 230px; height: auto; margin: 6px auto 4px; }
+  .lane { border-radius: 12px; padding: 12px; border: 1px solid var(--rule); }
+  .lane.bad { background: color-mix(in srgb, var(--warn) 6%, transparent); border-color: color-mix(in srgb, var(--warn) 35%, var(--rule)); }
+  .lane.good { background: color-mix(in srgb, var(--ok) 7%, transparent); border-color: color-mix(in srgb, var(--ok) 40%, var(--rule)); }
+  .lane-head { font: 600 0.82rem var(--mono); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .lane.bad .lane-head { color: var(--warn); }
+  .lane.good .lane-head { color: var(--ok); }
+  .steps { display: grid; gap: 8px; }
+  .step { font-size: 0.82rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+  .step b { font: 600 0.72rem var(--mono); color: var(--fg); background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; flex: none; margin-top: 1px; }
+  .curve { display: block; width: 100%; height: 46px; margin: 4px 0 2px; }
+  .verdict { font: 600 0.8rem var(--mono); margin-top: 4px; }
+  .lane.bad .verdict { color: var(--warn); }
+  .lane.good .verdict { color: var(--ok); }
+  .apps { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 0.78rem var(--mono); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); }
+  .chip em { font-style: normal; color: var(--faint); }
+  .scope { font-size: 0.8rem; color: var(--muted); margin: 12px 0 0; }
+
+  /* ---------- Entries ---------- */
+  .entry { padding: 16px 0; }
+  .entry + .entry { border-top: 1px solid var(--rule); }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
+  .tag { display: inline-block; font: 600 0.7rem var(--mono); letter-spacing: 0.05em; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill { font: 0.8rem var(--mono); padding: 3px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--fg); transition: border-color .15s, color .15s; cursor: pointer; }
+  .pill:hover, .pill:focus-visible { border-color: var(--accent); color: var(--accent); background-size: 0 0; }
+  .pill.prereg { border-color: var(--ok); color: var(--ok); }
+  .pill.prereg b { color: var(--hash); font-weight: 600; }
+  pre.bib { display: none; font: 0.76rem/1.5 var(--mono); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 12px 0 0; white-space: pre; }
+  pre.bib.open { display: block; }
+
+  /* ---------- Log ---------- */
+  .log { font: 0.84rem/1.6 var(--mono); background: var(--term); color: var(--term-fg); border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
+  .log .cmd { margin-bottom: 6px; white-space: nowrap; }
+  .log .cmd .p { color: var(--prompt); }
+  .log .r { display: grid; grid-template-columns: 70px 92px 1fr; gap: 12px; padding: 1px 0; }
+  .log .r a { color: #e0b25a; }
+  .log .d { color: var(--term-dim); }
+  .log .ref { color: var(--prompt); }
+  .log .note { color: var(--term-dim); margin-top: 8px; font-size: 0.78rem; }
+
+  footer { max-width: 800px; margin: 0 auto; padding: 22px 22px 48px; color: var(--muted); font: 0.8rem var(--mono); border-top: 1px solid var(--rule); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 620px) {
+    main { padding-top: 28px; }
+    .hero { flex-direction: column; }
+    .photo, .initials { width: 84px; height: 84px; font-size: 1.4rem; }
+    .lanes { grid-template-columns: 1fr; }
+    .log .r { grid-template-columns: 64px 1fr; }
+    .log .r .d { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+
+  <h1 class="sr">Mrigesh Lakhanpal</h1>
+
+  <!-- ===================== Header: terminal ===================== -->
+  <div class="hero">
+    <!-- Add your photo as photo.jpg in the same folder; until then, initials are shown. -->
+    <img class="photo" src="photo.jpg" alt="Portrait of Mrigesh Lakhanpal" width="120" height="120"
+         onerror="this.outerHTML='<div class=&quot;initials&quot; aria-hidden=&quot;true&quot;>ML</div>'">
+    <div class="term" aria-hidden="false">
+      <div class="term-bar"><i></i><i></i><i></i><span>mrigesh@research: ~</span></div>
+      <div class="term-body" id="term" title="Click to skip">
+        <!-- Full text for no-JS visitors, search engines and screen readers; replaced by the typed version when JS runs. -->
+        <div class="ln"><span class="p">$</span> whoami</div>
+        <div class="ln"><span class="name">Mrigesh Lakhanpal</span> <span class="dim">· independent researcher · Chandigarh, India</span></div>
+        <div class="ln"><span class="p">$</span> cat focus.txt</div>
+        <div class="ln">loss-landscape geometry · weight-space symmetries · model merging</div>
+        <div class="ln"><span class="p">$</span> ls contact/</div>
+        <div class="ln"><a href="mailto:mrigeshlakhanpal4@gmail.com">mrigeshlakhanpal4@gmail.com</a>  <a href="https://github.com/MrigeshLakhanpal">github</a>  <a href="https://orcid.org/0009-0007-9539-9091">orcid</a></div>
+        <!-- Add when available: <a href="https://openreview.net/profile?id=~YOUR_ID">openreview</a>  <a href="https://scholar.google.com/citations?user=YOUR_ID">scholar</a> -->
+      </div>
+    </div>
+  </div>
+
+  <svg class="signature" viewBox="0 0 800 34" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 31 C 310 31, 340 4, 400 4 S 490 31, 800 31" fill="none" stroke="var(--warn)" stroke-width="1.4" opacity=".75"/>
+    <path d="M0 32.5 H800" stroke="var(--ok)" stroke-width="1.4" opacity=".75"/>
+  </svg>
+
+  <section aria-label="About">
+    <p>
+      I study the geometry of neural-network loss landscapes. Two networks trained independently on the same task
+      often reach solutions that compute the same function, yet the straight path between their weights crosses a
+      region of high loss. This barrier matters wherever weights are combined: model merging, weight averaging and
+      federated learning.
+    </p>
+    <p>
+      My work asks how much of that barrier comes from symmetries of weight space that standard alignment methods
+      miss, and how to measure it exactly. I prefer small, fully controlled settings where the answer can be certified,
+      pre-registered analyses, and releases that anyone can reproduce from a single command.
+    </p>
+  </section>
+
+  <!-- ===================== Concept diagram ===================== -->
+  <figure class="diagram" aria-labelledby="d-title">
+    <p class="d-title" id="d-title">What the research is for: combining two trained models into one</p>
+    <p class="d-sub">Two networks can learn the same solution but store it in a different arrangement of weights.
+      Combining them only works once the arrangements are matched.</p>
+
+    <p class="stage">1 · two models trained separately</p>
+    <div class="row inputs">
+      <div class="box">
+        <h4>model A</h4>
+        <svg class="net" data-net="A" viewBox="0 0 220 120" role="img" aria-label="Network A with three hidden units, all positive"></svg>
+        <p class="note">Three hidden units, learned in this order.</p>
+      </div>
+      <div class="box">
+        <h4>model B</h4>
+        <svg class="net" data-net="B" viewBox="0 0 220 120" role="img" aria-label="Network B: the same three units in a different order, one with its sign flipped"></svg>
+        <p class="note">Same function, but units are reordered and one unit's sign is flipped (−).</p>
+      </div>
+    </div>
+
+    <div class="row lanes">
+      <div class="lane bad">
+        <div class="lane-head">✗ average the weights directly</div>
+        <div class="steps">
+          <div class="step"><b>2</b><span>Units are averaged position by position, so mismatched units are mixed together.</span></div>
+        </div>
+        <svg class="net" data-net="BAD" viewBox="0 0 220 120" role="img" aria-label="Merged network with mixed, broken hidden units"></svg>
+        <svg class="curve" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M6 40 C 70 40, 80 6, 110 6 S 150 40, 214 40" fill="none" stroke="var(--warn)" stroke-width="2"/>
+          <circle cx="6" cy="40" r="3" fill="var(--accent)"/><circle cx="214" cy="40" r="3" fill="var(--accent)"/>
+        </svg>
+        <div class="verdict">→ loss barrier: the merged model fails</div>
+      </div>
+
+      <div class="lane good">
+        <div class="lane-head">✓ align first, then average</div>
+        <div class="steps">
+          <div class="step"><b>2</b><span>Reorder B's units to match A <em>(permutation)</em>.</span></div>
+          <div class="step"><b>3</b><span>Undo the flipped sign <em>(the step this study shows is missing from permutation-only methods)</em>.</span></div>
+        </div>
+        <svg class="net" data-net="GOOD" viewBox="0 0 220 120" role="img" aria-label="Merged network with matched hidden units"></svg>
+        <svg class="curve" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M6 40 H214" fill="none" stroke="var(--ok)" stroke-width="2"/>
+          <circle cx="6" cy="40" r="3" fill="var(--accent)"/><circle cx="214" cy="40" r="3" fill="var(--accent)"/>
+        </svg>
+        <div class="verdict">→ no barrier: the merged model works</div>
+      </div>
+    </div>
+
+    <div class="apps">
+      <p class="stage">where this matters</p>
+      <div class="chips">
+        <span class="chip">model merging <em>· combining fine-tuned models</em></span>
+        <span class="chip">federated learning <em>· averaging models trained on separate devices</em></span>
+        <span class="chip">weight averaging <em>· cheaper ensembles</em></span>
+      </div>
+    </div>
+    <p class="scope">The preprint establishes this for minimal-width sigmoid networks, with a pre-registered protocol and
+      exhaustive symmetry search; extending it to other architectures and to predicting merge failure is the current work.</p>
+  </figure>
+
+  <!-- ===================== Research ===================== -->
+  <h2><span><span class="slash">~/</span>research</span></h2>
+
+  <article class="entry">
+    <span class="tag">PREPRINT · 2026</span>
+    <h3>A Missing Sign Symmetry Accounts for the Linear-Mode-Connectivity Barrier in Minimal-Width Sigmoid Networks</h3>
+    <p class="meta">Mrigesh Lakhanpal</p>
+    <p>
+      In minimal-width sigmoid networks, the barrier that remains after permutation alignment is explained by a sign
+      symmetry that permutation-only matching cannot undo. The claim is tested under a publicly pre-registered protocol,
+      with an exhaustive search over the complete symmetry group, and the cases where it fails are reported alongside
+      those where it holds.
+    </p>
+    <div class="pills">
+      <a class="pill prereg" href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/349aa3a">pre-registered @ <b>349aa3a</b></a>
+      <a class="pill" href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/blob/main/paper/Lakhanpal_2026_sign_flips_LMC.pdf">pdf</a>
+      <a class="pill" href="https://github.com/MrigeshLakhanpal/sign-flips-lmc">code &amp; data</a>
+      <a class="pill" href="https://mrigeshlakhanpal.github.io/sign-flips-lmc-simulators/">interactive explainers</a>
+      <a class="pill" href="https://doi.org/10.5281/zenodo.23314245">doi</a>
+      <button class="pill" type="button" data-bib="bib1" aria-expanded="false">bibtex</button>
+    </div>
+<pre class="bib" id="bib1">@misc{lakhanpal2026signflips,
+  author = {Mrigesh Lakhanpal},
+  title  = {A Missing Sign Symmetry Accounts for the Linear-Mode-Connectivity
+            Barrier in Minimal-Width Sigmoid Networks},
+  year   = {2026},
+  note   = {Preprint},
+  doi    = {10.5281/zenodo.23314245},
+  url    = {https://github.com/MrigeshLakhanpal/sign-flips-lmc}
+}</pre>
+  </article>
+
+  <article class="entry">
+    <span class="tag">IN PROGRESS</span>
+    <h3>Which symmetry carries a merge barrier?</h3>
+    <p>
+      Generalising the result beyond one architecture: identifying which class of weight-space symmetry carries a given
+      barrier, and whether a symmetry-aware check can predict when merging two models will fail. The aim is a shared
+      measurement protocol and open-source tooling, so that connectivity claims can be verified under one standard
+      rather than reported in isolation.
+    </p>
+  </article>
+
+  <!-- ===================== Engineering ===================== -->
+  <h2><span><span class="slash">~/</span>engineering</span></h2>
+
+  <article class="entry">
+    <h3>Leak-safe evaluation pipeline</h3>
+    <p class="meta" style="font: .84rem var(--mono)">titanic · scikit-learn · pytest</p>
+    <p>
+      A deliberately simple dataset, used to practise production discipline rather than chase accuracy. Every
+      preprocessing step is fitted inside cross-validation folds; the cost of leakage is measured by ablation rather than
+      asserted; models are compared against honest baselines; errors are audited by subgroup; and the leak-safety
+      property is enforced by automated tests.
+    </p>
+    <div class="pills">
+      <a class="pill" href="https://github.com/MrigeshLakhanpal/Titanic-Survival-Prediction">code</a>
+      <a class="pill" href="https://github.com/MrigeshLakhanpal/Titanic-Survival-Prediction/blob/main/reports/leakage_ablation.md">leakage ablation</a>
+      <a class="pill" href="https://mrigeshlakhanpal.github.io/Titanic-Survival-Prediction-Simulator/">walkthrough</a>
+    </div>
+  </article>
+
+  <!-- ===================== Log ===================== -->
+  <h2><span><span class="slash">~/</span>log</span></h2>
+
+  <div class="log" role="list" aria-label="Research log">
+    <div class="cmd"><span class="p">$</span> git log --oneline</div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/ceb992f">ceb992f</a><span class="d">2026-10-30</span><span><span class="ref">(v2.1.3)</span> text corrections; no result changed</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/b737fa5">b737fa5</a><span class="d">2026-10-30</span><span><span class="ref">(v2.1.2)</span> post-hoc checks of every verdict</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/df86165">df86165</a><span class="d">2026-10-26</span><span><span class="ref">(v2.1)</span> Study 2 model files released, fingerprints verified</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc-simulators/commit/21251de">21251de</a><span class="d">2026-10-22</span><span>interactive explainers published</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/b79ff59">b79ff59</a><span class="d">2026-10-19</span><span><span class="ref">(v2.0.0)</span> pre-registered Study 2: five tasks</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/4c07b33">4c07b33</a><span class="d">2026-10-18</span><span>Stage 1 frozen before any Stage 2 analysis</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/349aa3a">349aa3a</a><span class="d">2026-10</span><span>analysis rules committed publicly (pre-registration)</span></div>
+    <div class="r" role="listitem"><a href="https://github.com/MrigeshLakhanpal/sign-flips-lmc/commit/c3705e6">c3705e6</a><span class="d">2026-10-12</span><span><span class="ref">(v1)</span> initial release: code, results and paper</span></div>
+    <div class="note"># every hash links to the public commit, so the order of hypotheses, data and results can be checked</div>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 Mrigesh Lakhanpal</span>
+  <span>last updated 2026-12</span>
+</footer>
+
+<script>
+(function () {
+  /* ---------- Mini network diagrams ---------- */
+  // Each hidden unit has an identity (colour) and a sign. A: [u1+, u2+, u3+]. B: reordered [u3+, u1-, u2+].
+  var NETS = {
+    A:    [{u: 1, s: 1}, {u: 2, s: 1}, {u: 3, s: 1}],
+    B:    [{u: 3, s: 1}, {u: 1, s: -1}, {u: 2, s: 1}],
+    BAD:  [{mix: [1, 3]}, {mix: [2, 1]}, {mix: [3, 2]}],
+    GOOD: [{u: 1, s: 1}, {u: 2, s: 1}, {u: 3, s: 1}]
+  };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function draw(svg, units) {
+    var ins = [[28, 40], [28, 80]], hid = [[110, 22], [110, 60], [110, 98]], out = [192, 60];
+    units.forEach(function (h, i) {
+      var c = h.mix ? 'var(--faint)' : 'var(--u' + h.u + ')', dash = h.mix ? '3 3' : (h.s < 0 ? '5 3' : '');
+      ins.forEach(function (p) { svg.appendChild(el('line', { x1: p[0], y1: p[1], x2: hid[i][0], y2: hid[i][1], stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': dash, opacity: .75 })); });
+      svg.appendChild(el('line', { x1: hid[i][0], y1: hid[i][1], x2: out[0], y2: out[1], stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': dash, opacity: .75 }));
+    });
+    ins.forEach(function (p) { svg.appendChild(el('circle', { cx: p[0], cy: p[1], r: 7, fill: 'var(--bg)', stroke: 'var(--faint)', 'stroke-width': 1.4 })); });
+    units.forEach(function (h, i) {
+      var g = el('g', {});
+      if (h.mix) {
+        g.appendChild(el('path', { d: 'M' + (hid[i][0] - 13) + ' ' + hid[i][1] + ' a13 13 0 0 1 26 0 z', fill: 'var(--u' + h.mix[0] + ')', opacity: .45 }));
+        g.appendChild(el('path', { d: 'M' + (hid[i][0] - 13) + ' ' + hid[i][1] + ' a13 13 0 0 0 26 0 z', fill: 'var(--u' + h.mix[1] + ')', opacity: .45 }));
+        g.appendChild(el('circle', { cx: hid[i][0], cy: hid[i][1], r: 13, fill: 'none', stroke: 'var(--warn)', 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }));
+        var q = el('text', { x: hid[i][0], y: hid[i][1] + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-family': 'ui-monospace, Menlo, monospace', fill: 'var(--fg)', 'font-weight': 700 }); q.textContent = '?'; g.appendChild(q);
+      } else {
+        g.appendChild(el('circle', { cx: hid[i][0], cy: hid[i][1], r: 13, fill: 'var(--u' + h.u + ')' }));
+        var t = el('text', { x: hid[i][0], y: hid[i][1] + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-family': 'ui-monospace, Menlo, monospace', fill: '#fff', 'font-weight': 700 });
+        t.textContent = h.s < 0 ? '−' : '+'; g.appendChild(t);
+      }
+      svg.appendChild(g);
+    });
+    svg.appendChild(el('circle', { cx: out[0], cy: out[1], r: 7, fill: 'var(--bg)', stroke: 'var(--faint)', 'stroke-width': 1.4 }));
+  }
+  document.querySelectorAll('svg[data-net]').forEach(function (s) { draw(s, NETS[s.getAttribute('data-net')]); });
+
+  /* ---------- Terminal typing (fast, skippable, off for reduced motion) ---------- */
+  var term = document.getElementById('term');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finalHTML = term.innerHTML;
+  if (!reduced) {
+    var lines = [].slice.call(term.querySelectorAll('.ln'));
+    var typedIdx = [0, 2, 4];                 // command lines are typed; their output appears at once
+    term.innerHTML = '';
+    var caret = document.createElement('span'); caret.className = 'caret';
+    var skipped = false, li = 0;
+    function finish() { skipped = true; term.innerHTML = finalHTML; term.appendChild(caret); }
+    term.addEventListener('click', function (e) { if (!skipped && e.target.tagName !== 'A') finish(); });
+    function next() {
+      if (skipped) return;
+      if (li >= lines.length) { term.appendChild(caret); return; }
+      var src = lines[li], node = src.cloneNode(true);
+      if (typedIdx.indexOf(li) >= 0) {
+        var text = src.textContent.replace(/^\$\s*/, ''), out = document.createElement('div'); out.className = 'ln';
+        out.innerHTML = '<span class="p">$</span> '; var span = document.createElement('span'); out.appendChild(span); out.appendChild(caret);
+        term.appendChild(out); var i = 0;
+        (function type() {
+          if (skipped) return;
+          if (i <= text.length) { span.textContent = text.slice(0, i++); setTimeout(type, 38); }
+          else { out.removeChild(caret); li++; setTimeout(next, 160); }
+        })();
+      } else {
+        term.appendChild(node); li++; setTimeout(next, 120);
+      }
+    }
+    setTimeout(next, 250);
+  }
+
+  /* ---------- BibTeX ---------- */
+  document.querySelectorAll('[data-bib]').forEach(function (b) {
+    b.addEventListener('click', function () { var el = document.getElementById(b.getAttribute('data-bib')); var o = el.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  });
+})();
+</script>
+</body>
+</html>
